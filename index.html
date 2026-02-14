@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tent-Based Adventure Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b3d91;
+            color: #fff;
+            text-align: center;
+            padding: 50px;
+        }
+        #story {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            min-height: 100px;
+        }
+        button {
+            font-size: 1.1em;
+            padding: 12px 25px;
+            cursor: pointer;
+            border: none;
+            border-radius: 5px;
+            margin: 5px;
+        }
+        #enterBtn {
+            background-color: #28a745;
+            color: #fff;
+        }
+        #exitBtn {
+            background-color: #dc3545;
+            color: #fff;
+            display: none; 
+        }
+    </style>
+</head>
+<body>
+    <h1> Tent-Based Adventure Game </h1>
+    <div id="story">Loading story...</div>
+    <button id="enterBtn">Enter</button>
+    <button id="exitBtn">Get Out</button>
+
+    <script>
+        let story = [];
+        let index = 0;
+
+       
+        fetch("/story")
+            .then(res => res.json())
+            .then(data => {
+                story = data;
+                document.getElementById("story").innerText = story[index];
+            });
+
+   
+        document.getElementById("enterBtn").addEventListener("click", () => {
+            index++;
+            if (index < story.length) {
+                document.getElementById("story").innerText = story[index];
+            } else {
+                document.getElementById("story").innerText = " The adventure is complete! ";
+                document.getElementById("enterBtn").style.display = "none";
+                document.getElementById("exitBtn").style.display = "inline-block";
+            }
+        });
+
+      
+        document.getElementById("exitBtn").addEventListener("click", () => {
+            document.getElementById("story").innerText = "You have exited the adventure.";
+            document.getElementById("exitBtn").style.display = "none";
+        });
+    </script>
+</body>
+</html>
